@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScaleBoard | Backend Internship Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <main class="shell">
+      <section class="hero">
+        <div class="eyebrow">Backend Developer Internship Assignment</div>
+        <h1>ScaleBoard</h1>
+        <p class="hero-copy">
+          Secure auth, role-aware dashboards, CRUD workflows, API docs, and a polished operator console in one focused demo.
+        </p>
+        <div class="hero-tags">
+          <span>JWT Auth</span>
+          <span>RBAC</span>
+          <span>Mongo-ready</span>
+          <span>API v1</span>
+        </div>
+        <div class="hero-credentials">
+          <div>
+            <strong>Admin</strong>
+            <span>admin@scaleboard.dev / Admin@123</span>
+          </div>
+          <div>
+            <strong>User</strong>
+            <span>user@scaleboard.dev / User@1234</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel auth-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="register">Register</button>
+        </div>
+
+        <form id="loginForm" class="form active">
+          <label>
+            Email
+            <input type="email" name="email" value="admin@scaleboard.dev" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" value="Admin@123" required />
+          </label>
+          <button type="submit" class="primary-btn">Enter Dashboard</button>
+        </form>
+
+        <form id="registerForm" class="form">
+          <label>
+            Full Name
+            <input type="text" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Minimum 8 characters" required />
+          </label>
+          <button type="submit" class="primary-btn">Create Account</button>
+        </form>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel profile-panel">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Authenticated Profile</div>
+              <h2>Identity Snapshot</h2>
+            </div>
+            <button id="logoutBtn" class="ghost-btn">Logout</button>
+          </div>
+          <div id="profileCard" class="profile-card">
+            <p>Log in to load the protected dashboard.</p>
+          </div>
+        </article>
+
+        <article class="panel task-panel">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">CRUD Console</div>
+              <h2>Task Command Center</h2>
+            </div>
+            <a class="link-btn" href="/docs" target="_blank" rel="noreferrer">API Docs</a>
+          </div>
+
+          <form id="taskForm" class="task-form">
+            <input type="hidden" name="taskId" />
+            <label>
+              Task Title
+              <input type="text" name="title" placeholder="Ship polished internship project" required />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="3" placeholder="What needs to be done?"></textarea>
+            </label>
+            <div class="inline-grid">
+              <label>
+                Status
+                <select name="status">
+                  <option value="todo">Todo</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+              <label>
+                Due Date
+                <input type="date" name="dueDate" />
+              </label>
+            </div>
+            <div class="task-actions">
+              <button type="submit" class="primary-btn">Save Task</button>
+              <button type="button" id="clearTaskBtn" class="ghost-btn">Clear</button>
+            </div>
+          </form>
+
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="Search tasks by title or description" />
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="todo">Todo</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+
+          <div id="taskList" class="task-list"></div>
+        </article>
+
+        <article class="panel insights-panel">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Role-Based Access</div>
+              <h2>Admin Insights</h2>
+            </div>
+          </div>
+          <div id="insightsCard" class="insights-card">
+            <p>Sign in as the seeded admin to unlock platform-wide metrics.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

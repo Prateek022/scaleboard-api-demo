@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  scaleboard:
+    build:
+      context: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      JWT_SECRET: docker-demo-secret
+      JWT_EXPIRES_IN: 8h
+      MONGODB_URI: mongodb://mongo:27017/scaleboard
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
